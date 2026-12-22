@@ -1,4 +1,4 @@
-# Safe use of Assignment Review
+# Safe use of Deal Triage
 
 The queue reader checks shape, owner consistency and time. It cannot authenticate the operator or verify the CRM evidence behind a redacted reference. Use a fresh export from the owner.
 

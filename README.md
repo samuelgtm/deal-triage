@@ -1,6 +1,6 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Assignment Review · One available reviewer still leaves $46,500.01 on hold. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Deal Triage · One available reviewer still leaves $46,500.01 on hold. Fictional example.">
 </picture></h1>
 
 [**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/branch-queue.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](assignment_review/queue_view.py)

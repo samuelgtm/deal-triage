@@ -46,4 +46,4 @@ Keep this note in the approved internal system. Use a reference to restricted ev
 
 Track overdue cases without a reviewer at each staffing cutoff, then count held cases released without a decision. A smaller visible queue can hide both problems.
 
-[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Assignment Review](../README.md)
+[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Deal Triage](../README.md)
