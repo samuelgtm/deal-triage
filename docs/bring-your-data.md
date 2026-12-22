@@ -4,22 +4,11 @@
 
 **Territory operations** · Find overdue exceptions that still lack a reviewer and quantify the backlog.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · One slot covers the overdue case. The $46,500.01 stays on hold.
-
-Allocated means someone can review the case. Compare overdue with overdue_without_reviewer to find the urgent staffing gap. Waiting exposure is a subset of held exposure.
-
-[Inspect the fictional decision](example-decision.json). Confirm the assigned cases with the site steward. Capacity cannot lift a hold.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -48,6 +37,8 @@ Replace every example control when reviewing another period. No control defaults
 [See the changed decision](changed-decision.json) · Expected state `HOLD`.
 
 ## What to take to the meeting
+
+**Territory operations** — Compare `overdue` with `overdue_without_reviewer`. A staffed case can be late. `waiting_minor` is part of the held amount, so adding the two overstates exposure.
 
 Identify the overdue cases without a reviewer. Preserve the original due time when assigning capacity.
 
@@ -79,6 +70,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Reacquire a current queue and the original due times. Confirm UTC and available reviewer slots.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · One slot covers the overdue case. The $46,500.01 stays on hold.
+
+Allocated means someone can review the case. Compare overdue with overdue_without_reviewer to find the urgent staffing gap. Waiting exposure is a subset of held exposure.
+
+[Inspect the fictional decision](example-decision.json). Confirm the assigned cases with the site steward. Capacity cannot lift a hold.
 
 ## Local operating limits
 

@@ -1,26 +1,21 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Deal Triage · One available reviewer still leaves $46,500.01 on hold. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Deal Triage · Assign disputed deals without resetting the response clock.">
 </picture></h1>
 
-[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/branch-queue.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](assignment_review/queue_view.py)
+**Give the next review slot to a specific overdue case.** A territory transfer can create more exceptions than the team can handle. Allocate the available slots and show which cases still need an escalation.
 
-**One available reviewer still leaves $46,500.01 on hold.**
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Queue format](examples/branch-queue.json) &nbsp; · &nbsp; [Queue logic](assignment_review/queue.py)
 
-A transfer put one open deal on the wrong branch. The reviewer has a single slot. Filling that slot changes who can investigate the case. It leaves both the amount held and the original due time intact.
-
-## Run the example
-
-Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.
-
-~~~sh
-python -I -B -S try_case.py
-python -I -B -S try_case.py --json
-~~~
-
-The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open [Review.html](Review.html) locally to make your own call and compare the outcomes.
+| Capacity for the branch review queue | What to expect |
+| --- | --- |
+| **Bring** | One branch review queue, the UTC review time and the number of available reviewer slots. |
+| **Read** | Counts of staffed, waiting and overdue cases, unstaffed exposure by currency and the extra slots needed. |
+| **Territory operations** | Separate reviewer assignment from deal ownership. Preserve the original hold until the site steward resolves it. |
 
 ## Who should work the held deal next?
+
+In the fictional queue, one slot covers the overdue case. The entire $46,500.01 stays on hold.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/decision-small.svg">
@@ -35,13 +30,53 @@ The first command checks each saved outcome. The second prints the evidence behi
 
 Open the [queue desk](Queue.html) after extraction. Use the local example to review the two branch references, then draft a decision. Return it to a steward who can verify the current view and authority.
 
+[Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Queue view](assignment_review/queue_view.py)
+
+## Use your own data
+
+Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+python -I -B -S handoff.py --init ../assignment-review-input
+python -I -B -S handoff.py --folder ../assignment-review-input --at 2026-12-01T15:01:00Z --slots 1
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Set `--at` to the UTC review time and `--slots` to actual staffing. Keep the inputs and results outside Git.
+
+**Read the result.** Compare `overdue` with `overdue_without_reviewer`. A staffed case can be late. `waiting_minor` is part of the held amount, so adding the two overstates exposure.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. One slot covers the overdue case. The $46,500.01 stays on hold.
+
+~~~sh
+python -I -B -S handoff.py --example
+~~~
+
+Expect `HOLD` and exit 3. Confirm the assigned cases with the site steward. Capacity cannot lift a hold.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run the example
+
+From the project root, use Python 3.12 to run the fictional case locally.
+
+~~~sh
+python -I -B -S try_case.py
+python -I -B -S try_case.py --json
+~~~
+
+Use `--json` to inspect the evidence. A successful replay can include a held decision. Open [Review.html](Review.html) locally to compare the outcomes.
+
 ## How the decision works
 
 The queue contains opaque references. Inspect the observed and approved branch separately, even when two offices share a parent account. Sort by the original UTC deadline, then currency, then decreasing amount within that currency. A stable reference breaks a final tie.
 
 ## Change the inputs
 
-Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.
+Try one change in a separate practice copy. Keep the original as a baseline.
 
 ~~~sh
 python -I -B -S review.py --queue examples/branch-queue.json --slots 1 --at 2026-12-01T15:01:00Z
@@ -57,23 +92,13 @@ The sales operations steward must decide the branch from the underlying records.
 
 The queue reader checks shape, owner consistency and time. It cannot authenticate the operator or verify the CRM evidence behind a redacted reference. Use a fresh export from the owner.
 
-## Review a folder
-
-One slot covers the overdue case. The $46,500.01 stays on hold. This is the fictional input for the folder command.
-
-~~~sh
-python -I -B -S handoff.py --example
-~~~
-
-Expect `HOLD` and exit 3. Confirm the assigned cases with the site steward. Capacity cannot lift a hold.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Track overdue cases without a reviewer at each staffing cutoff, then count held cases released without a decision. A smaller visible queue can hide both problems.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+After a steward corrects the office, use [Approval Graph](https://github.com/MotiveGraph/approval-graph) to trace the decisions that relied on it. Bring the recorded correction and a separate dependency register.
 
 ## Scope and feedback
 
