@@ -13,6 +13,8 @@
 | **Read** | Counts of staffed, waiting and overdue cases, unstaffed exposure by currency and the extra slots needed. |
 | **Territory operations** | Separate reviewer assignment from deal ownership. Preserve the original hold until the site steward resolves it. |
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Who should work the held deal next?
 
 In the fictional queue, one slot covers the overdue case. The entire $46,500.01 stays on hold.
@@ -31,6 +33,18 @@ In the fictional queue, one slot covers the overdue case. The entire $46,500.01 
 Open the [queue desk](Queue.html) after extraction. Use the local example to review the two branch references, then draft a decision. Return it to a steward who can verify the current view and authority.
 
 [Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Queue view](assignment_review/queue_view.py)
+
+## Hand a case to a different reviewer
+
+Ask the steward for two authorized queue exports for the same snapshot, one from each assignment. Keep the full receiving queue so the case competes for the actual available slots. Run [the transfer check](transfer.py) with the deal reference from CRM Diff, the review clock and a new output path in your private folder.
+
+~~~sh
+python -I -B -S transfer.py --previous PRIVATE/first.json --current PRIVATE/current.json --ref REF --at 2026-12-01T14:59:00Z --slots 1 --out PRIVATE/transfer.json
+~~~
+
+Use the actual review clock and capacity. The check requires an increased grant revision, a different reviewer, the same evidence and the original due time. Exit 3 keeps the case open. WAITING means there is no review slot yet. REVIEW means a reviewer can investigate the case. Neither state grants permission to change the deal.
+
+[Get the source queues](https://github.com/samuelgtm/crm-diff/blob/main/docs/private-import.md#transfer-a-disputed-deal) · [Check the downstream approvals](https://github.com/MotiveGraph/approval-graph#check-a-transferred-case)
 
 ## Use your own data
 
