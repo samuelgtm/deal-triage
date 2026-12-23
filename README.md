@@ -5,7 +5,7 @@
 
 **Give the next review slot to a specific overdue case.** A territory transfer can create more exceptions than the team can handle. Allocate the available slots and show which cases still need an escalation.
 
-[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Queue format](examples/branch-queue.json) &nbsp; · &nbsp; [Queue logic](assignment_review/queue.py)
 
@@ -47,6 +47,20 @@ python -I -B -S transfer.py --previous PRIVATE/first.json --current PRIVATE/curr
 Use the actual review clock and capacity. The check requires an increased grant revision, a different reviewer, the same evidence and the original due time. Exit 3 keeps the case open. WAITING means there is no review slot yet. REVIEW means a reviewer can investigate the case. Neither state grants permission to change the deal.
 
 [Get the source queues](https://github.com/samuelgtm/crm-diff/blob/main/docs/private-import.md#transfer-a-disputed-deal) · [Check the downstream approvals](https://github.com/MotiveGraph/approval-graph#check-a-transferred-case)
+
+## Who can take the overdue case?
+
+Fictional replay with one change to the input.
+
+| Staffed slots | 1 | 0 |
+| --- | --- | --- |
+| Overdue without a reviewer | 0 cases | 1 case |
+| Waiting for assignment | $0.00 | $46,500.01 |
+| Review | [HOLD](docs/example-decision.json) | [HOLD](docs/changed-decision.json) |
+
+With no slot available, escalate the staffing gap. The same $46,500.01 stays on hold in both runs, even after someone takes the case.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the correction route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction)
 
 ## Use your own data
 
