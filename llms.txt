@@ -1,3 +1,5 @@
+Current implementation: [Lead Routing / Deal Triage](https://github.com/samuelgtm/lead-routing/tree/main/deal-triage). This repository is historical.
+
 # Deal Triage
 
 > Find overdue exceptions that still lack a reviewer and quantify the backlog.

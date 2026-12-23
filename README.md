@@ -1,3 +1,5 @@
+> **Moved to [Lead Routing → Deal Triage](https://github.com/samuelgtm/lead-routing/tree/main/deal-triage).** This repository preserves earlier releases and commit history. For current code, download [Lead Routing](https://github.com/samuelgtm/lead-routing) and open `deal-triage/` for the original commands. From the new repository root, run `python -I -B -S agent.py combined example` for the joined review. [Migration and input guide](https://github.com/samuelgtm/lead-routing/blob/main/docs/combined.md).
+
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
   <img src="docs/cover.svg" width="1200" alt="Deal Triage · Assign disputed deals without resetting the response clock.">
