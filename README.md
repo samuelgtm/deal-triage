@@ -5,6 +5,8 @@
 
 **Give the next review slot to a specific overdue case.** A territory transfer can create more exceptions than the team can handle. Allocate the available slots and show which cases still need an escalation.
 
+[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Queue format](examples/branch-queue.json) &nbsp; · &nbsp; [Queue logic](assignment_review/queue.py)
 
 | Capacity for the branch review queue | What to expect |
